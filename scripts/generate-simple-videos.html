@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Videos de Testimonios - SR PEZ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0b1b26 0%, #0f2431 100%);
+            color: #eaf4ff;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #39a0ff;
+        }
+        .testimonial-generator {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #9eb8cc;
+            font-weight: 600;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #eaf4ff;
+            font-size: 14px;
+        }
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        button {
+            background: linear-gradient(135deg, #39a0ff, #00d4ff);
+            color: #00131a;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        .preview {
+            margin-top: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            display: none;
+        }
+        .preview.active {
+            display: block;
+        }
+        .video-preview {
+            width: 100%;
+            max-width: 1280px;
+            height: 720px;
+            background: linear-gradient(135deg, #0b1b26 0%, #0f2431 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin: 0 auto;
+        }
+        .download-btn {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .instructions {
+            background: rgba(57, 160, 255, 0.1);
+            border-left: 4px solid #39a0ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        .instructions h3 {
+            margin-bottom: 10px;
+            color: #39a0ff;
+        }
+        .instructions ol {
+            margin-left: 20px;
+        }
+        .instructions li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Generador de Videos de Testimonios - SR PEZ</h1>
+        
+        <div class="testimonial-generator">
+            <h2>Crear Video de Testimonial</h2>
+            
+            <form id="testimonialForm">
+                <div class="form-group">
+                    <label for="name">Nombre del Cliente:</label>
+                    <input type="text" id="name" required placeholder="Ej: Carlos Ramírez">
+                </div>
+                
+                <div class="form-group">
+                    <label for="position">Posición/Cargo:</label>
+                    <input type="text" id="position" required placeholder="Ej: Chef Ejecutivo - Restaurante Mar Azul">
+                </div>
+                
+                <div class="form-group">
+                    <label for="text">Texto del Testimonio:</label>
+                    <textarea id="text" required placeholder="Escribe el testimonio aquí..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="image">URL de la Imagen del Cliente:</label>
+                    <input type="url" id="image" required placeholder="https://ejemplo.com/foto.jpg">
+                </div>
+                
+                <button type="submit">🎥 Generar Video Preview</button>
+            </form>
+            
+            <div class="preview" id="preview">
+                <h3>Vista Previa del Video</h3>
+                <div class="video-preview" id="videoPreview">
+                    <!-- Contenido generado dinámicamente -->
+                </div>
+                <div class="download-btn">
+                    <button onclick="downloadVideo()">💾 Descargar como HTML</button>
+                    <p style="margin-top: 10px; color: #9eb8cc; font-size: 14px;">
+                        💡 Usa herramientas online para convertir HTML a MP4
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>📋 Instrucciones para Convertir a Video MP4</h3>
+            <ol>
+                <li>Genera el preview del video usando el formulario arriba</li>
+                <li>Descarga el archivo HTML generado</li>
+                <li>Ve a una de estas herramientas online gratuitas:
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li><a href="https://www.freeconvert.com/html-to-mp4" target="_blank" style="color: #39a0ff;">FreeConvert</a></li>
+                        <li><a href="https://convertio.co/es/html-mp4/" target="_blank" style="color: #39a0ff;">Convertio</a></li>
+                        <li><a href="https://cloudconvert.com/html-to-mp4" target="_blank" style="color: #39a0ff;">CloudConvert</a></li>
+                    </ul>
+                </li>
+                <li>Sube el HTML y convierte a MP4 (1280x720px)</li>
+                <li>Guarda el video en: <code>views/landing/assets/videos/</code></li>
+            </ol>
+            
+            <h3 style="margin-top: 20px;">🎨 Alternativa: Usa Canva (Más Fácil)</h3>
+            <ol>
+                <li>Ve a <a href="https://www.canva.com/" target="_blank" style="color: #39a0ff;">Canva.com</a></li>
+                <li>Busca plantilla "Video Testimonial"</li>
+                <li>Personaliza con los datos del formulario</li>
+                <li>Exporta como MP4</li>
+            </ol>
+        </div>
+    </div>
+    
+    <script>
+        const form = document.getElementById('testimonialForm');
+        const preview = document.getElementById('preview');
+        const videoPreview = document.getElementById('videoPreview');
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const data = {
+                name: document.getElementById('name').value,
+                position: document.getElementById('position').value,
+                text: document.getElementById('text').value,
+                image: document.getElementById('image').value
+            };
+            
+            generatePreview(data);
+        });
+        
+        function generatePreview(data) {
+            videoPreview.innerHTML = `
+                <div style="text-align: center; padding: 60px; max-width: 1000px;">
+                    <img src="${data.image}" 
+                         alt="${data.name}" 
+                         style="width: 200px; height: 200px; border-radius: 50%; border: 4px solid #39a0ff; box-shadow: 0 8px 32px rgba(57, 160, 255, 0.3); margin-bottom: 30px; object-fit: cover;">
+                    <div style="font-size: 36px; font-weight: bold; margin-bottom: 10px; color: #39a0ff;">
+                        ${data.name}
+                    </div>
+                    <div style="font-size: 20px; color: #9eb8cc; margin-bottom: 40px;">
+                        ${data.position}
+                    </div>
+                    <div style="font-size: 28px; line-height: 1.8; font-style: italic;">
+                        "${data.text}"
+                    </div>
+                </div>
+            `;
+            
+            preview.classList.add('active');
+        }
+        
+        function downloadVideo() {
+            const data = {
+                name: document.getElementById('name').value,
+                position: document.getElementById('position').value,
+                text: document.getElementById('text').value,
+                image: document.getElementById('image').value
+            };
+            
+            const htmlContent = `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${data.name} - Testimonial SR PEZ</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            width: 1280px;
+            height: 720px;
+            background: linear-gradient(135deg, #0b1b26 0%, #0f2431 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            padding: 60px;
+            color: #eaf4ff;
+            max-width: 1000px;
+        }
+        .avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            border: 4px solid #39a0ff;
+            box-shadow: 0 8px 32px rgba(57, 160, 255, 0.3);
+            object-fit: cover;
+        }
+        .name {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #39a0ff;
+        }
+        .position {
+            font-size: 20px;
+            color: #9eb8cc;
+            margin-bottom: 40px;
+        }
+        .quote {
+            font-size: 28px;
+            line-height: 1.8;
+            font-style: italic;
+            animation: fadeIn 2s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="${data.image}" alt="${data.name}" class="avatar">
+        <div class="name">${data.name}</div>
+        <div class="position">${data.position}</div>
+        <div class="quote">"${data.text}"</div>
+    </div>
+</body>
+</html>`;
+            
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `testimonial-${data.name.toLowerCase().replace(/\s+/g, '-')}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
+

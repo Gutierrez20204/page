@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // Redirigir a http cuando se abra el archivo localmente (file://)
+      (function(){
+        if (location.protocol === 'file:') {
+          var target = 'http://localhost/dashboard_empresa/views/landing/index_ultra.html';
+          try { location.replace(target); } catch(e) { location.href = target; }
+        }
+      })();
+    </script>
+    <title>SR PEZ - DEL MAR A TU MESA | Distribuidora Premium de Pescados y Mariscos</title>
+    <meta name="description" content="SR PEZ - La distribuidora líder de pescados frescos y mariscos premium en Medellín. Más de 15 años de experiencia. Entregas 24/7. Calidad garantizada.">
+    
+    <!-- Critical CSS (above-the-fold) -->
+    <style>
+      html,body{height:100%}
+      body{margin:0;background:linear-gradient(180deg,#0b1b26 0%,#08131b 100%);color:#eaf4ff;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Helvetica Neue',Arial}
+      .navbar-ultra{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+      .navbar-ultra.scrolled{background:rgba(8,19,27,.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+      .nav-container{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 18px;width:min(1200px,100% - 28px);margin:0 auto}
+      .nav-logo{display:flex;align-items:center;gap:12px}
+      .nav-link{color:#9eb8cc;text-decoration:none;padding:10px 12px;border-radius:10px}
+      .nav-cta{color:#00131a;background:linear-gradient(90deg,#4de2c1,#39a0ff);text-decoration:none;padding:10px 14px;border-radius:12px;font-weight:700}
+      .hero-ultra{position:relative;min-height:100vh;display:grid;align-content:center}
+      .hero-bg{position:absolute;inset:0;overflow:hidden;border-bottom-left-radius:42px;border-bottom-right-radius:42px}
+      .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.1)}
+      .hero-overlay{position:absolute;inset:0;background:radial-gradient(800px 500px at 50% -10%,rgba(77,226,193,.18),transparent),linear-gradient(180deg,rgba(8,19,27,.2) 0%,rgba(8,19,27,.9) 100%)}
+      .hero-content{position:relative;z-index:2;padding-top:96px;padding-bottom:48px}
+      .hero-text{text-align:center}
+      .hero-title{font-family:'Playfair Display',serif;font-size:clamp(44px,10vw,88px);line-height:1.02;margin:10px 0 12px}
+      .hero-subtitle{max-width:820px;margin:0 auto;color:#9eb8cc;font-size:clamp(15px,2.5vw,18px)}
+      .btn-primary,.btn-secondary{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;text-decoration:none}
+      .btn-primary{color:#04131b;font-weight:800;background:linear-gradient(90deg,#4de2c1,#39a0ff)}
+      .btn-secondary{color:#eaf4ff;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06)}
+    </style>
+    
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    
+    <!-- Fonts -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" onload="this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+    
+    <!-- Icons (preload for faster paint) -->
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" onload="this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="preload" as="style" href="css/ultra-styles.css" onload="this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="css/ultra-styles.css"></noscript>
+    <!-- Preload hero poster temporal -->
+    <link rel="preload" as="image" href="assets/images/instagram/mesa.jpg" fetchpriority="high">
+</head>
+<body>
+    <!-- SVG Sprite (iconos inline) -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M13.5 5l7 7-7 7-1.4-1.4 4.6-4.6H3v-2h13.7L12.1 6.4 13.5 5z"/>
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M6.6 10.8a15.5 15.5 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1 .3 2 .4 3.1.4.6 0 1 .5 1 1V20c0 .6-.4 1-1 1C11.4 21 3 12.6 3 2c0-.6.4-1 1-1h3.7c.6 0 1 .4 1 1 0 1 .1 2.1.4 3.1.1.4 0 .8-.3 1.1L6.6 10.8z"/>
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 21s-7.2-4.7-9.5-8.4C.3 10.1 1.1 6.7 4 5.3c2.1-1 4.6-.2 6 1.5 1.4-1.7 3.9-2.5 6-1.5 2.9 1.4 3.7 4.8 1.5 7.3C19.2 16.3 12 21 12 21z"/>
+      </symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="4" ry="4" fill="currentColor" opacity=".15"/>
+        <circle cx="12" cy="12" r="4" fill="currentColor"/>
+        <circle cx="17" cy="7" r="1.3" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-facebook" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M13.5 8H15V5h-2c-2.2 0-3.5 1.3-3.5 3.6V10H7v3h2.5v6h3v-6H15l.5-3h-3v-1c0-.7.2-1 1-1z"/>
+      </symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.472-.148-.672.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.149-.173.198-.297.298-.495.099-.198.049-.372-.025-.521-.075-.149-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.066 2C6.62 2 2.2 6.42 2.2 11.866c0 1.955.512 3.758 1.404 5.319L2 22l4.95-1.298a9.82 9.82 0 005.116 1.414c5.446 0 9.866-4.42 9.866-9.866C21.932 6.42 17.512 2 12.066 2z"/>
+      </symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="currentColor" opacity=".2"/>
+        <path fill="currentColor" d="M10.2 14.2l-2.4-2.4-1.4 1.4 3.8 3.8 6.4-6.4-1.4-1.4z"/>
+      </symbol>
+      <symbol id="i-times-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="currentColor" opacity=".2"/>
+        <path fill="currentColor" d="M15.5 8.5l-7 7m0-7l7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-minus-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="currentColor" opacity=".2"/>
+        <rect x="7" y="11" width="10" height="2" rx="1" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-award" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" fill="currentColor"/>
+        <path fill="currentColor" d="M8 13l-1 7 5-2 5 2-1-7"/>
+      </symbol>
+      <symbol id="i-location" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
+      </symbol>
+      <symbol id="i-quote-left" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M10 8H6v8h4V8zm8 0h-4v8h4V8z" opacity=".25"/>
+      </symbol>
+    </svg>
+    <a href="#inicio" class="skip-link">Saltar al contenido</a>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <img src="../../assets/images/logosrpez.jpg" alt="SR PEZ" class="logo-spin">
+                <h2>SR PEZ</h2>
+                <p>DEL MAR A TU MESA</p>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar-ultra" id="navbar">
+        <div class="nav-container">
+            <a href="#inicio" class="nav-logo" aria-label="SR PEZ - Inicio">
+                <img src="../../assets/images/logosrpez.jpg" alt="SR PEZ" width="44" height="44" loading="eager" decoding="async">
+                <div class="logo-text">
+                    <h3>SR PEZ</h3>
+                    <span data-translate="hero.subtitleShort">Del Mar a tu Mesa</span>
+                </div>
+            </a>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="#inicio" class="nav-link" data-translate="nav.inicio">Inicio</a>
+                <a href="#productos" class="nav-link" data-translate="nav.productos">Productos</a>
+                <a href="#servicios" class="nav-link" data-translate="nav.servicios">Servicios</a>
+                <a href="#catalogo" class="nav-link" data-translate="nav.catalogo">Catálogo</a>
+                <a href="#blog" class="nav-link" data-translate="nav.blog">Blog</a>
+                <a href="#instagram" class="nav-link" data-translate="nav.instagram">Instagram</a>
+                <a href="#testimonios" class="nav-link" data-translate="nav.testimonios">Testimonios</a>
+                <a href="#contacto" class="nav-link" data-translate="nav.contacto">Contacto</a>
+                <a href="../../views/pricipal.php" class="nav-cta" data-translate="nav.portal">Portal Empresarial</a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma" title="Cambiar idioma">
+                    <i class="fas fa-globe"></i>
+                    <span id="lang-text">ES</span>
+                </button>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema" title="Cambiar entre modo claro y oscuro">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </button>
+            </div>
+            
+            <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-controls="nav-menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-ultra" id="inicio">
+        <div class="hero-bg">
+            <div class="hero-particles" id="particles"></div>
+            <img class="hero-poster" src="assets/images/instagram/mesa.jpg" alt="" aria-hidden="true">
+            <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/instagram/mesa.jpg" aria-hidden="true">
+                <source src="assets/videos/video-titulo.mp4" type="video/mp4">
+            </video>
+            <noscript>
+              <picture>
+                <img src="assets/images/instagram/mesa.jpg" alt="SR PEZ" class="hero-fallback">
+              </picture>
+            </noscript>
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="container">
+                <div class="hero-text" data-aos="fade-up" data-aos-duration="1000">
+                    <div class="hero-badge">
+                        <svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>
+                        <span data-translate="hero.badge">Desde 2009</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="title-line" data-translate="hero.titleLine1">DEL MAR</span>
+                        <span class="title-line" data-translate="hero.titleLine2">A TU MESA</span>
+                    </h1>
+                    <p class="hero-subtitle" data-translate="hero.subtitle">
+                        La distribuidora líder de pescados frescos y mariscos premium en Medellín. 
+                        Más de 15 años de experiencia garantizando calidad y frescura en cada entrega.
+                    </p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label" data-translate="stats.clients">Clientes Satisfechos</div>
+                        </div>
+                        <div class="stat-item" data-aos="fade-up" data-aos-delay="400">
+                            <div class="stat-number">5000+</div>
+                            <div class="stat-label" data-translate="stats.kg">Kg Diarios</div>
+                        </div>
+                        <div class="stat-item" data-aos="fade-up" data-aos-delay="600">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label" data-translate="stats.satisfaction">Satisfacción</div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-actions" data-aos="fade-up" data-aos-delay="800">
+                        <a href="#productos" class="btn-primary">
+                            <span data-translate="hero.cta1">Ver Productos</span>
+                            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                        </a>
+                        <a href="#contacto" class="btn-secondary">
+                            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+                            <span data-translate="hero.cta2">Contáctanos</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-scroll">
+            <div class="scroll-indicator">
+                <div class="scroll-line"></div>
+                <span>Scroll</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problema → Solución → Beneficios -->
+    <section class="psb-ultra" id="beneficios">
+        <div class="container">
+            <div class="psb-grid">
+                <div class="psb-card" data-aos="fade-up">
+                    <h3 data-translate="psb.problem">Problema</h3>
+                    <ul>
+                        <li data-translate="psb.problem1">Mermas por falta de frescura y cadena de frío</li>
+                        <li data-translate="psb.problem2">Entregas impredecibles y quiebre de stock</li>
+                        <li data-translate="psb.problem3">Procesos manuales sin estandarización</li>
+                    </ul>
+                </div>
+                <div class="psb-card" data-aos="fade-up" data-aos-delay="100">
+                    <h3 data-translate="psb.solution">Solución</h3>
+                    <ul>
+                        <li data-translate="psb.solution1">Logística refrigerada 24/7 con trazabilidad</li>
+                        <li data-translate="psb.solution2">Portafolio IQF y porcionado gourmet</li>
+                        <li data-translate="psb.solution3">Asesoría 1:1 y pedidos planificados</li>
+                    </ul>
+                </div>
+                <div class="psb-card" data-aos="fade-up" data-aos-delay="200">
+                    <h3 data-translate="psb.benefits">Beneficios</h3>
+                    <ul>
+                        <li data-translate="psb.benefits1">−30% mermas y +15% margen</li>
+                        <li data-translate="psb.benefits2">+22% satisfacción de clientes</li>
+                        <li data-translate="psb.benefits3">Operación estable y predecible</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prueba Social (Logos) -->
+    <section class="social-proof-ultra" aria-label="Clientes que confían">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up" style="text-align:center;margin-bottom:12px">
+                <h2 class="section-title" style="margin-bottom:6px" data-translate="socialProof.title">500+ empresas confían en SR PEZ</h2>
+                <p class="section-subtitle" data-translate="socialProof.subtitle">Algunos de nuestros clientes destacados</p>
+            </div>
+            <div class="logos-grid color">
+                <div class="logo-placeholder" aria-label="Logo cliente" data-logo="cliente-1">
+                    <img class="logo-img" src="https://logo.clearbit.com/tiendasd1.com" alt="D1" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='../../assets/images/d1-logo.png'">
+                </div>
+                <div class="logo-placeholder" aria-label="Logo cliente" data-logo="cliente-2">
+                    <img class="logo-img" src="../../assets/images/logosrpez.jpg" alt="SR PEZ" loading="lazy" decoding="async">
+                </div>
+                <div class="logo-placeholder" aria-label="Logo cliente" data-logo="cliente-3">
+                    <img class="logo-img" src="https://logo.clearbit.com/exito.com" alt="Éxito" loading="lazy" decoding="async">
+                </div>
+                <div class="logo-placeholder" aria-label="Logo cliente" data-logo="cliente-4">
+                    <img class="logo-img" src="https://logo.clearbit.com/carulla.com" alt="Carulla" loading="lazy" decoding="async">
+                </div>
+                <div class="logo-placeholder" aria-label="Logo cliente" data-logo="cliente-5">
+                    <img class="logo-img" src="https://logo.clearbit.com/tiendasjumbo.co" alt="Jumbo" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://logo.clearbit.com/cencosud.com'">
+                </div>
+                <div class="logo-placeholder" aria-label="Logo cliente" data-logo="cliente-6">
+                    <img class="logo-img" src="https://logo.clearbit.com/makro.com.co" alt="Makro" loading="lazy" decoding="async">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section class="usecases-ultra" id="casos-uso">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-translate="usecases.title">Casos de Uso por Industria</h2>
+                <p class="section-subtitle" data-translate="usecases.subtitle">Cómo impactamos métricas reales en cada vertical</p>
+            </div>
+            <div class="usecases-grid">
+                <div class="usecase-card" data-aos="fade-up">
+                    <h3 data-translate="usecases.restaurants">Restaurantes</h3>
+                    <ul>
+                        <li data-translate="usecases.restaurants1">−30% mermas por frescura</li>
+                        <li data-translate="usecases.restaurants2">+18% rotación de platos</li>
+                        <li data-translate="usecases.restaurants3">Entrega antes de apertura</li>
+                    </ul>
+                    <a href="#contacto" class="btn-primary" data-analytics="cta_caso_restaurantes" data-translate="usecases.implement">Implementar</a>
+                </div>
+                <div class="usecase-card" data-aos="fade-up" data-aos-delay="100">
+                    <h3 data-translate="usecases.hotels">Hoteles</h3>
+                    <ul>
+                        <li data-translate="usecases.hotels1">+22% satisfacción huéspedes</li>
+                        <li data-translate="usecases.hotels2">Planificación semanal estable</li>
+                        <li data-translate="usecases.hotels3">Portafolio gourmet</li>
+                    </ul>
+                    <a href="#contacto" class="btn-primary" data-analytics="cta_caso_hoteles" data-translate="usecases.implement">Implementar</a>
+                </div>
+                <div class="usecase-card" data-aos="fade-up" data-aos-delay="200">
+                    <h3 data-translate="usecases.retail">Retail/Distribuidores</h3>
+                    <ul>
+                        <li data-translate="usecases.retail1">−25% quiebre de stock</li>
+                        <li data-translate="usecases.retail2">+15% margen por IQF</li>
+                        <li data-translate="usecases.retail3">Etiquetado y porcionado</li>
+                    </ul>
+                    <a href="#contacto" class="btn-primary" data-analytics="cta_caso_retail" data-translate="usecases.implement">Implementar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Features Section -->
+    <section class="features-ultra" id="servicios">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-translate="whyUs.title">¿Por Qué Elegir SR PEZ?</h2>
+                <p class="section-subtitle" data-translate="whyUs.subtitle">Somos más que un proveedor, somos tu aliado estratégico en productos del mar</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-fish"></i>
+                    </div>
+                    <h3 data-translate="whyUs.quality">Calidad Insuperable</h3>
+                    <p data-translate="whyUs.qualityDesc">Seleccionamos solo los mejores productos, garantizando frescura y sabor en cada entrega con certificaciones HACCP e ISO 9001.</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3 data-translate="whyUs.logistics">Logística Eficiente</h3>
+                    <p data-translate="whyUs.logisticsDesc">Nuestra flota de transporte refrigerado garantiza entregas puntuales y en perfectas condiciones, manteniendo la cadena de frío.</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 data-translate="whyUs.service">Atención Personalizada</h3>
+                    <p data-translate="whyUs.serviceDesc">Un equipo de expertos a tu disposición para asesorarte en cada paso de tu compra y resolver todas tus necesidades.</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 data-translate="whyUs.availability">Disponibilidad 24/7</h3>
+                    <p data-translate="whyUs.availabilityDesc">Servicio de entregas las 24 horas del día, los 7 días de la semana para satisfacer las necesidades de tu negocio.</p>
+                </div>
+            </div>
+
+            <!-- Presentación en Video -->
+            <div class="presentation-block" data-aos="fade-up" style="margin-top:24px">
+                <div class="video-card">
+                    <div class="video-aspect">
+                        <video class="presentation-video" controls playsinline poster="assets/images/instagram/foto1.jpg">
+                            <source src="assets/videos/presentacion.mp4" type="video/mp4">
+                            Tu navegador no soporta video HTML5.
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section Interactivo -->
+    <section class="faq-ultra" id="faqs">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-translate="faq.title">Preguntas Frecuentes</h2>
+                <p class="section-subtitle" data-translate="faq.subtitle">Resolvemos tus dudas más comunes</p>
+            </div>
+            
+            <!-- Búsqueda y Filtros -->
+            <div class="faq-controls" data-aos="fade-up">
+                <div class="faq-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="faq-search" placeholder="Buscar en preguntas frecuentes..." aria-label="Buscar preguntas" data-translate="faq.searchPlaceholder">
+                </div>
+                <div class="faq-categories">
+                    <button class="faq-category-btn active" data-category="all" data-translate="faq.all">Todas</button>
+                    <button class="faq-category-btn" data-category="precios" data-translate="faq.prices">Precios</button>
+                    <button class="faq-category-btn" data-category="entregas" data-translate="faq.delivery">Entregas</button>
+                    <button class="faq-category-btn" data-category="calidad" data-translate="faq.quality">Calidad</button>
+                    <button class="faq-category-btn" data-category="productos" data-translate="faq.products">Productos</button>
+                </div>
+            </div>
+            
+            <div class="faq-grid" id="faq-container">
+                <div class="faq-item" data-aos="fade-up" data-category="entregas">
+                    <div class="faq-header">
+                        <h3 data-translate="faq.q7">¿Hacen entregas el mismo día?</h3>
+                        <button class="faq-toggle" aria-expanded="false" aria-label="Expandir respuesta">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-content">
+                        <p data-translate="faq.a7">Sí, en el Valle de Aburrá ofrecemos entregas el mismo día según disponibilidad y ventana logística. Para pedidos antes de las 2 PM, garantizamos entrega el mismo día.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="100" data-category="calidad">
+                    <div class="faq-header">
+                        <h3 data-translate="faq.q8">¿Qué certificaciones de calidad manejan?</h3>
+                        <button class="faq-toggle" aria-expanded="false" aria-label="Expandir respuesta">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-content">
+                        <p data-translate="faq.a8">Nuestros procesos siguen lineamientos HACCP e ISO 9001. Los proveedores cuentan con registros INVIMA y trazabilidad completa desde el origen hasta tu mesa.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="200" data-category="productos">
+                    <div class="faq-header">
+                        <h3 data-translate="faq.q9">¿Puedo solicitar muestras?</h3>
+                        <button class="faq-toggle" aria-expanded="false" aria-label="Expandir respuesta">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-content">
+                        <p data-translate="faq.a9">Claro. Para clientes B2B calificables entregamos muestras sin costo en presentaciones seleccionadas. Contáctanos para coordinar la entrega de muestras.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="300" data-category="precios">
+                    <div class="faq-header">
+                        <h3 data-translate="faq.q4">¿Tienen precios mayoristas?</h3>
+                        <button class="faq-toggle" aria-expanded="false" aria-label="Expandir respuesta">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-content">
+                        <p data-translate="faq.a4">Sí. Ofrecemos tarifas por volumen y convenios para restaurantes, hoteles y distribuidores. Descuentos progresivos según volumen de compra mensual.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="400" data-category="entregas">
+                    <div class="faq-header">
+                        <h3 data-translate="faq.q10">¿Cuál es el tiempo de entrega promedio?</h3>
+                        <button class="faq-toggle" aria-expanded="false" aria-label="Expandir respuesta">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-content">
+                        <p data-translate="faq.a10">El tiempo de entrega promedio es de 4-6 horas para el Valle de Aburrá. Para pedidos urgentes, ofrecemos servicio express en 2-3 horas con costo adicional.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="500" data-category="calidad">
+                    <div class="faq-header">
+                        <h3 data-translate="faq.q1">¿Cómo garantizan la frescura de los productos?</h3>
+                        <button class="faq-toggle" aria-expanded="false" aria-label="Expandir respuesta">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-content">
+                        <p data-translate="faq.a1">Mantenemos cadena de frío certificada desde el origen hasta la entrega. Todos nuestros vehículos están equipados con sistemas de refrigeración y monitoreo constante de temperatura.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="600" data-category="precios">
+                    <div class="faq-header">
+                        <h3 data-translate="faq.q11">¿Ofrecen descuentos por volumen?</h3>
+                        <button class="faq-toggle" aria-expanded="false" aria-label="Expandir respuesta">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-content">
+                        <p data-translate="faq.a11">Sí, ofrecemos descuentos progresivos: 5% para pedidos mayores a 100kg, 10% para más de 500kg, y 15% para pedidos superiores a 1000kg mensuales.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="700" data-category="productos">
+                    <div class="faq-header">
+                        <h3 data-translate="faq.q12">¿Tienen productos congelados IQF?</h3>
+                        <button class="faq-toggle" aria-expanded="false" aria-label="Expandir respuesta">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-content">
+                        <p data-translate="faq.a12">Sí, contamos con una amplia gama de productos IQF (Individual Quick Frozen) que mantienen la calidad y textura del producto fresco. Ideal para almacenamiento prolongado.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-no-results" id="faq-no-results" style="display:none; text-align:center; padding:40px; color:var(--muted)">
+                <i class="fas fa-search" style="font-size:48px; margin-bottom:16px; opacity:0.5"></i>
+                <p data-translate="faq.noResults">No se encontraron resultados para tu búsqueda.</p>
+                <button class="btn-secondary" onclick="document.getElementById('faq-search').value=''; document.querySelectorAll('.faq-category-btn')[0].click();" data-translate="faq.clearSearch">Limpiar búsqueda</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- JSON-LD FAQ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question","name": "¿Hacen entregas el mismo día?","acceptedAnswer": {"@type": "Answer","text": "Sí, en el Valle de Aburrá ofrecemos entregas el mismo día según disponibilidad y ventana logística."}},
+        {"@type": "Question","name": "¿Qué certificaciones de calidad manejan?","acceptedAnswer": {"@type": "Answer","text": "Nuestros procesos siguen lineamientos HACCP e ISO. Los proveedores cuentan con registros INVIMA."}},
+        {"@type": "Question","name": "¿Puedo solicitar muestras?","acceptedAnswer": {"@type": "Answer","text": "Claro. Para clientes B2B calificables entregamos muestras sin costo en presentaciones seleccionadas."}},
+        {"@type": "Question","name": "¿Tienen precios mayoristas?","acceptedAnswer": {"@type": "Answer","text": "Sí. Ofrecemos tarifas por volumen y convenios para restaurantes, hoteles y distribuidores."}}
+      ]
+    }
+    </script>
+
+    <!-- Products Section -->
+    <section class="products-ultra" id="productos">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-translate="products.title">Nuestros Productos Estrella</h2>
+                <p class="section-subtitle" data-translate="products.subtitle">Una selección completa de productos frescos y de calidad para tu negocio</p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="product-image">
+                        <div class="product-overlay">
+                            <i class="fas fa-fish"></i>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 data-translate="products.freshFish">Pescados Frescos</h3>
+                        <p data-translate="products.freshFishDesc">Pescados enteros en mostrador refrigerado. Salmón, robalo, corvina, pargo. Frescura garantizada.</p>
+                        <a href="#contacto" class="product-btn" data-translate="products.requestInfo">Solicitar Info</a>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="product-image">
+                        <div class="product-overlay">
+                            <i class="fas fa-shrimp"></i>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 data-translate="products.premiumShrimp">Langostinos Premium</h3>
+                        <p data-translate="products.premiumShrimpDesc">Langostinos empacados en bandejas. Jumbo, grandes y medianos. Listos para distribución.</p>
+                        <a href="#contacto" class="product-btn" data-translate="products.requestInfo">Solicitar Info</a>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="product-image">
+                        <div class="product-overlay">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 data-translate="products.fillets">Filetes y Porcionados</h3>
+                        <p data-translate="products.filletsDesc">Filetes empacados al vacío. Sin espinas, porciones individuales. Máxima frescura y duración.</p>
+                        <a href="#contacto" class="product-btn" data-translate="products.requestInfo">Solicitar Info</a>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="product-image">
+                        <div class="product-overlay">
+                            <i class="fas fa-snowflake"></i>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 data-translate="products.frozenSeafood">Mariscos Congelados</h3>
+                        <p data-translate="products.frozenSeafoodDesc">Mariscos en cajas congeladas. Pulpo, calamar, mejillones. Congelación IQF industrial.</p>
+                        <a href="#contacto" class="product-btn" data-translate="products.requestInfo">Solicitar Info</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo Interactivo (Nuevo) -->
+<section class="catalogo-ultra" id="catalogo">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title" data-translate="catalog.title">Catálogo Interactivo 2025</h2>
+            <p class="section-subtitle" data-translate="catalog.subtitle">Descubre la gama más amplia de productos del mar para negocios y gourmet</p>
+            <a class="btn-primary mt-3" href="catalogo/SRPEZ-2025.pdf" download><svg class="icon" aria-hidden="true" style="margin-right:6px"><use href="#i-arrow-right"/></svg> <span data-translate="catalog.download">Descargar Catálogo PDF</span></a>
+        </div>
+        <div class="catalogo-grid">
+            <!-- Producto 1 -->
+            <div class="catalogo-card" data-aos="zoom-in">
+                <span class="catalogo-thumb overlay icon" aria-label="Filete de Salmón Premium"><i class="fas fa-fish"></i></span>
+                <h3>Salmón rosado Premium</h3>
+                <p>Filetes frescos noruegos. Empaque al vacío. Perfecto para sushi y alta cocina.</p>
+                <span class="price">$70.000/kg</span>
+                <a href="https://wa.me/573001234567?text=Quiero+cotizar+Salmón+Premium&utm_source=landing&utm_medium=whatsapp&utm_campaign=catalogo&utm_content=salmon_premium" class="btn-catalogo">Cotizar</a>
+            </div>
+            <div class="catalogo-card" data-aos="zoom-in" data-aos-delay="100">
+                <span class="catalogo-thumb overlay icon" aria-label="Langostinos Jumbo Frescos"><i class="fas fa-shrimp"></i></span>
+                <h3>Langostinos Jumbo</h3>
+                <p>Pulpa cruda, limpiada. Bandejas de 1kg. Extra grandes, sabor suave.</p>
+                <span class="price">$82.000/kg</span>
+                <a href="https://wa.me/573001234567?text=Quiero+cotizar+Langostinos+Jumbo&utm_source=landing&utm_medium=whatsapp&utm_campaign=catalogo&utm_content=langostinos_jumbo" class="btn-catalogo">Cotizar</a>
+            </div>
+            <div class="catalogo-card" data-aos="zoom-in" data-aos-delay="200">
+                <span class="catalogo-thumb overlay icon" aria-label="Filete de Merluza Blanca Chilena"><i class="fas fa-cut"></i></span>
+                <h3>Filete Merluza Chilena</h3>
+                <p>Sin espinas, corte gourmet. Empaque 500g y 1kg. Apto para niños.</p>
+                <span class="price">$42.000/kg</span>
+                <a href="https://wa.me/573001234567?text=Quiero+cotizar+Merluza+Chilena&utm_source=landing&utm_medium=whatsapp&utm_campaign=catalogo&utm_content=merluza_chilena" class="btn-catalogo">Cotizar</a>
+            </div>
+            <div class="catalogo-card" data-aos="zoom-in" data-aos-delay="300">
+                <span class="catalogo-thumb overlay icon" aria-label="Robalo Fresco"><i class="fas fa-fish"></i></span>
+                <h3>Filete de Robalo</h3>
+                <p>Carne blanca, textura firme. Bandejas de 500g y entera. Ideal a la plancha.</p>
+                <span class="price">$55.000/kg</span>
+                <a href="https://wa.me/573001234567?text=Quiero+cotizar+Robalo" class="btn-catalogo">Cotizar</a>
+            </div>
+            <div class="catalogo-card" data-aos="zoom-in" data-aos-delay="400">
+                <span class="catalogo-thumb overlay icon" aria-label="Ceviche Mixto"><i class="fas fa-bowl-food"></i></span>
+                <h3>Ceviche Mixto Gourmet</h3>
+                <p>Cóctel con camarón, pescado y pulpo. Empaque 400g. Para eventos premium.</p>
+                <span class="price">$38.000/unid</span>
+                <a href="https://wa.me/573001234567?text=Quiero+cotizar+Ceviche+Mixto" class="btn-catalogo">Cotizar</a>
+            </div>
+            <div class="catalogo-card" data-aos="zoom-in" data-aos-delay="500">
+                <span class="catalogo-thumb overlay icon" aria-label="Salmón/trucha ahumados"><i class="fas fa-fire-flame-curved"></i></span>
+                <h3>Ahumados Noruegos</h3>
+                <p>Lonchas de salmón y trucha. Sellado premium. Pack 200g y 500g.</p>
+                <span class="price">$69.000/pack</span>
+                <a href="https://wa.me/573001234567?text=Quiero+cotizar+Ahumados" class="btn-catalogo">Cotizar</a>
+            </div>
+            <div class="catalogo-card" data-aos="zoom-in" data-aos-delay="600">
+                <span class="catalogo-thumb overlay icon" aria-label="Mariscos IQF"><i class="fas fa-snowflake"></i></span>
+                <h3>Mariscos IQF Congelados</h3>
+                <p>Mejillones, calamar, camarón. Caja 2kg y 5kg. Ultra congelado industrial.</p>
+                <span class="price">$60.000/kg</span>
+                <a href="https://wa.me/573001234567?text=Quiero+cotizar+Mariscos+IQF&utm_source=landing&utm_medium=whatsapp&utm_campaign=catalogo&utm_content=mariscos_iqf" class="btn-catalogo">Cotizar</a>
+            </div>
+            <div class="catalogo-card" data-aos="zoom-in" data-aos-delay="700">
+                <span class="catalogo-thumb overlay icon" aria-label="Bandejas sashimi"><i class="fas fa-fish"></i></span>
+                <h3>Bandejas Gourmet Sashimi</h3>
+                <p>Salmón/atún sliced listo gourmet, para restaurantes japoneses y eventos. Empaque premium.</p>
+                <span class="price">$82.000/bandeja</span>
+                <a href="https://wa.me/573001234567?text=Quiero+cotizar+bandeja+sashimi&utm_source=landing&utm_medium=whatsapp&utm_campaign=catalogo&utm_content=bandeja_sashimi" class="btn-catalogo">Cotizar</a>
+            </div>
+        </div>
+        <a href="catalogo/SRPEZ-2025.pdf" class="btn-primary mt-4"><svg class="icon" aria-hidden="true" style="margin-right:6px"><use href="#i-arrow-right"/></svg> <span data-translate="catalog.downloadFull">Descargar Catálogo Completo</span></a>
+    </div>
+</section>
+
+<!-- Comparativo Competencia (Nuevo) -->
+<section class="comparativo-ultra" id="comparativo">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title" data-translate="comparison.title">¿Por Qué SR PEZ es Mejor?</h2>
+            <p class="section-subtitle" data-translate="comparison.subtitle">Compara y elige la mejor opción para tu restaurante o negocio</p>
+        </div>
+        <div class="comparativo-table">
+          <table>
+            <thead>
+              <tr>
+                <th data-translate="comparison.advantage">Ventaja</th>
+                <th><img src="../../assets/images/logosrpez.jpg" alt="Logo SR PEZ" width="36" height="36" loading="lazy" decoding="async"></th>
+                <th data-translate="comparison.competition">Competencia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-translate="comparison.row1">Frescura Garantizada</td><td><svg class="icon text-success" aria-hidden="true"><use href="#i-check-circle"/></svg></td><td><svg class="icon text-danger" aria-hidden="true"><use href="#i-times-circle"/></svg></td></tr>
+              <tr><td data-translate="comparison.row2">Entrega 24/7</td><td><svg class="icon text-success" aria-hidden="true"><use href="#i-check-circle"/></svg></td><td><svg class="icon text-warning" aria-hidden="true"><use href="#i-minus-circle"/></svg></td></tr>
+              <tr><td data-translate="comparison.row3">Portafolio Premium (22+ productos)</td><td><svg class="icon text-success" aria-hidden="true"><use href="#i-check-circle"/></svg></td><td><svg class="icon text-warning" aria-hidden="true"><use href="#i-minus-circle"/></svg></td></tr>
+              <tr><td data-translate="comparison.row4">Certificados HACCP/ISO, INVIMA</td><td><svg class="icon text-success" aria-hidden="true"><use href="#i-check-circle"/></svg></td><td><svg class="icon text-warning" aria-hidden="true"><use href="#i-minus-circle"/></svg></td></tr>
+              <tr><td data-translate="comparison.row5">Atención Personalizada 1 a 1</td><td><svg class="icon text-success" aria-hidden="true"><use href="#i-check-circle"/></svg></td><td><svg class="icon text-danger" aria-hidden="true"><use href="#i-times-circle"/></svg></td></tr>
+              <tr><td data-translate="comparison.row6">Precios Mayoristas</td><td><svg class="icon text-success" aria-hidden="true"><use href="#i-check-circle"/></svg></td><td><svg class="icon text-warning" aria-hidden="true"><use href="#i-minus-circle"/></svg></td></tr>
+              <tr><td data-translate="comparison.row7">Bandejas y Porcionado Gourmet</td><td><svg class="icon text-success" aria-hidden="true"><use href="#i-check-circle"/></svg></td><td><svg class="icon text-danger" aria-hidden="true"><use href="#i-times-circle"/></svg></td></tr>
+              <tr><td data-translate="comparison.row8">Testimonios Reales Chefs</td><td><svg class="icon text-success" aria-hidden="true"><use href="#i-check-circle"/></svg></td><td><svg class="icon text-danger" aria-hidden="true"><use href="#i-times-circle"/></svg></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="comparativo-cta" style="margin-top:24px" data-aos="fade-up">
+            <a class="btn-primary" href="#contacto"><svg class="icon" aria-hidden="true" style="margin-right:6px"><use href="#i-arrow-right"/></svg> <span data-translate="comparison.cta">¡Solicita una muestra profesional gratis!</span></a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Repetida -->
+<section class="cta-repeat-ultra" id="cta-extra">
+  <div class="container" style="text-align:center;padding:24px 0">
+    <a class="btn-primary" href="#contacto" data-analytics="cta_repeat_mid"><svg class="icon" aria-hidden="true" style="margin-right:6px"><use href="#i-arrow-right"/></svg> <span data-translate="cta.requestQuote">Solicitar cotización</span></a>
+  </div>
+  
+</section>
+
+<!-- Blog y Recetas -->
+<section class="blog-ultra" id="blog">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <h2 class="section-title" data-translate="blog.title">Blog y Recetas</h2>
+      <p class="section-subtitle" data-translate="blog.subtitle">Descubre recetas deliciosas, tips de cocina y consejos para aprovechar al máximo nuestros productos</p>
+    </div>
+    <div class="blog-grid">
+      <article class="blog-card" data-aos="fade-up">
+        <div class="blog-image">
+          <i class="fas fa-fish"></i>
+        </div>
+        <div class="blog-content">
+          <span class="blog-category" data-translate="blog.recipe">Receta</span>
+          <h3 data-translate="blog.cevicheTitle">Ceviche de Salmón Premium</h3>
+          <p data-translate="blog.cevicheDesc">Receta paso a paso para preparar un ceviche exquisito con nuestro salmón fresco. Perfecto para eventos y restaurantes.</p>
+          <a href="#blog" class="blog-link"><span data-translate="blog.readMore">Leer más</span> <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+      <article class="blog-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="blog-image">
+          <i class="fas fa-shrimp"></i>
+        </div>
+        <div class="blog-content">
+          <span class="blog-category" data-translate="blog.tips">Tips</span>
+          <h3 data-translate="blog.conservationTitle">Conservación de Mariscos</h3>
+          <p data-translate="blog.conservationDesc">Guía completa para mantener la frescura y calidad de los mariscos. Tips profesionales para restaurantes.</p>
+          <a href="#blog" class="blog-link"><span data-translate="blog.readMore">Leer más</span> <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+      <article class="blog-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="blog-image">
+          <i class="fas fa-fire-flame-curved"></i>
+        </div>
+        <div class="blog-content">
+          <span class="blog-category" data-translate="blog.recipe">Receta</span>
+          <h3 data-translate="blog.langostinosTitle">Langostinos a la Plancha</h3>
+          <p data-translate="blog.langostinosDesc">Receta gourmet para preparar langostinos jumbo a la plancha. Técnicas profesionales de cocción.</p>
+          <a href="#blog" class="blog-link"><span data-translate="blog.readMore">Leer más</span> <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+      <article class="blog-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="blog-image">
+          <i class="fas fa-book"></i>
+        </div>
+        <div class="blog-content">
+          <span class="blog-category" data-translate="blog.news">Noticias</span>
+          <h3 data-translate="blog.trendsTitle">Tendencias del Sector Pesquero 2025</h3>
+          <p data-translate="blog.trendsDesc">Análisis de las tendencias del mercado pesquero y cómo impactan en la industria restaurantera.</p>
+          <a href="#blog" class="blog-link"><span data-translate="blog.readMore">Leer más</span> <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Sostenibilidad -->
+<section class="sustainability-ultra" id="sostenibilidad">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <h2 class="section-title" data-translate="sustainability.title">Compromiso con la Sostenibilidad</h2>
+      <p class="section-subtitle" data-translate="sustainability.subtitle">Trabajamos por un futuro más sostenible para los océanos y las comunidades pesqueras</p>
+    </div>
+    <div class="sustainability-grid">
+      <div class="sustainability-card" data-aos="fade-up">
+        <div class="sustainability-icon">
+          <i class="fas fa-water"></i>
+        </div>
+        <h3 data-translate="sustainability.sustainableFishing">Pesca Sostenible</h3>
+        <p data-translate="sustainability.sustainableFishingDesc">Trabajamos exclusivamente con proveedores que cumplen estándares de pesca sostenible y respetan las temporadas de veda.</p>
+      </div>
+      <div class="sustainability-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="sustainability-icon">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <h3 data-translate="sustainability.environmental">Impacto Ambiental</h3>
+        <p data-translate="sustainability.environmentalDesc">Nuestros procesos minimizan el desperdicio y optimizan el uso de recursos. Empaques reciclables y logística eficiente.</p>
+      </div>
+      <div class="sustainability-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="sustainability-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <h3 data-translate="sustainability.social">Responsabilidad Social</h3>
+        <p data-translate="sustainability.socialDesc">Apoyamos a comunidades pesqueras locales y promovemos prácticas laborales justas en toda nuestra cadena de suministro.</p>
+      </div>
+      <div class="sustainability-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="sustainability-icon">
+          <i class="fas fa-certificate"></i>
+        </div>
+        <h3 data-translate="sustainability.certifications">Certificaciones</h3>
+        <p data-translate="sustainability.certificationsDesc">Contamos con certificaciones MSC (Marine Stewardship Council) y ASC (Aquaculture Stewardship Council) en productos seleccionados.</p>
+      </div>
+    </div>
+    <div class="sustainability-cta" data-aos="fade-up" style="margin-top:32px; text-align:center">
+      <a href="#contacto" class="btn-primary" data-translate="sustainability.cta">Conoce más sobre nuestro compromiso</a>
+    </div>
+  </div>
+</section>
+
+<!-- Garantías y Cobertura -->
+<section class="guarantees-ultra" id="garantias">
+  <div class="container">
+    <div class="guarantees-grid">
+      <div class="guarantee-card" data-aos="fade-up">
+        <i class="fas fa-shield-halved"></i>
+        <h3 data-translate="guarantees.freshness">Frescura Garantizada</h3>
+        <p data-translate="guarantees.freshnessDesc">Cadenas de frío certificadas. Revisión por lote y trazabilidad.</p>
+      </div>
+      <div class="guarantee-card" data-aos="fade-up" data-aos-delay="100">
+        <i class="fas fa-rotate"></i>
+        <h3 data-translate="guarantees.replacement">Reemplazo en 24h</h3>
+        <p data-translate="guarantees.replacementDesc">Incidencias cubiertas con reposición prioritaria sin costo.</p>
+      </div>
+      <div class="guarantee-card" data-aos="fade-up" data-aos-delay="200">
+        <i class="fas fa-truck-fast"></i>
+        <h3 data-translate="guarantees.coverage">Cobertura 24/7</h3>
+        <p data-translate="guarantees.coverageDesc">Rutas nocturnas y entregas programadas para operación estable.</p>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- Instagram Carrusel (Restaurado/Moderno) -->
+<section class="instagram-ultra" id="instagram">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <h2 class="section-title"><svg class="icon" aria-hidden="true" style="margin-right:6px"><use href="#i-instagram"/></svg> <span data-translate="instagram.title">Síguenos en Instagram</span></h2>
+      <p class="section-subtitle" data-translate="instagram.subtitle">Vibra con fotos reales de nuestra comunidad y clientes</p>
+    </div>
+    <!-- Skeleton mientras cargan los carruseles -->
+    <div id="ig-skeleton" class="instagram-skeleton" aria-hidden="true" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:520px;margin:0 auto 12px">
+      <div class="skeleton" style="height:160px"></div>
+      <div class="skeleton" style="height:160px"></div>
+      <div class="skeleton" style="height:160px"></div>
+    </div>
+    <div class="instagram-profile" data-aos="fade-up">
+      <div class="profile-info">
+        <div class="profile-text">
+          <strong>@srpez.co</strong>
+          <span data-translate="instagram.profile">Del mar a tu mesa • Perfil oficial</span>
+        </div>
+      </div>
+      <a class="btn-follow" href="https://instagram.com/srpez.co?utm_source=landing&utm_medium=social&utm_campaign=instagram_follow" target="_blank" rel="noopener noreferrer" data-translate="instagram.follow">Seguir en Instagram</a>
+    </div>
+    <!-- Carrusel Instagram - Videos -->
+    <h3 style="text-align:center;margin:10px 0 6px 0;" data-translate="instagram.videos">Videos</h3>
+    <div class="swiper instagram-carousel videos">
+      <div class="swiper-wrapper" id="instagram-videos-wrapper"></div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+    <div style="text-align:center;margin-top:10px">
+      <a href="https://instagram.com/srpez.co?utm_source=landing&utm_medium=social&utm_campaign=instagram_viewall" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-translate="instagram.viewAll">Ver todo en Instagram</a>
+    </div>
+
+    <!-- Carrusel Instagram - Fotos -->
+    <h3 style="text-align:center;margin:22px 0 6px 0;" data-translate="instagram.photos">Fotos</h3>
+    <div class="swiper instagram-carousel photos">
+      <div class="swiper-wrapper" id="instagram-photos-wrapper"></div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+    <div style="text-align:center;margin-top:10px">
+      <a href="https://instagram.com/srpez.co?utm_source=landing&utm_medium=social&utm_campaign=instagram_viewall" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-translate="instagram.viewAll">Ver todo en Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox para imágenes de Instagram -->
+<div id="igLightbox" class="ig-lightbox" style="display:none">
+  <div class="ig-lightbox__backdrop"></div>
+  <div class="ig-lightbox__content">
+    <button class="ig-lightbox__close" aria-label="Cerrar">×</button>
+    <img class="ig-lightbox__image" alt="Instagram" />
+      <video class="ig-lightbox__video" style="display:none" controls playsinline></video>
+      <div class="ig-lightbox__caption"></div>
+  </div>
+  
+</div>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-ultra" id="testimonios">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-translate="testimonials.title">La Voz de Nuestros Clientes</h2>
+                <p class="section-subtitle" data-translate="testimonials.subtitle">Descubre por qué los mejores chefs y restaurantes nos prefieren</p>
+            </div>
+            
+            <div class="testimonials-slider" data-aos="fade-up">
+                <div class="swiper testimonials-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="testimonial-content">
+                                    <div class="quote-icon">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-quote-left"/></svg>
+                                    </div>
+                                    <p data-translate="testimonials.testimonial1.text">"SR PEZ ha sido nuestro proveedor de confianza durante 5 años. La calidad de sus productos y la puntualidad en las entregas son excepcionales."</p>
+                                </div>
+                                <div class="testimonial-author">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" srcset="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80 1x, https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80 2x" sizes="60px" alt="Carlos Ramírez" width="60" height="60" loading="lazy" decoding="async">
+                                    <div class="author-info">
+                                        <h4 data-translate="testimonials.testimonial1.author">Carlos Ramírez</h4>
+                                        <span data-translate="testimonials.testimonial1.position">Chef Ejecutivo - Restaurante Mar Azul</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="testimonial-content">
+                                    <div class="quote-icon">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-quote-left"/></svg>
+                                    </div>
+                                    <p data-translate="testimonials.testimonial2.text">"La variedad y calidad de los mariscos que ofrece SR PEZ nos permite crear platos únicos. Su asesoría ha sido invaluable para nuestro menú."</p>
+                                </div>
+                                <div class="testimonial-author">
+                                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" srcset="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80 1x, https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80 2x" sizes="60px" alt="Ana Martínez" width="60" height="60" loading="lazy" decoding="async">
+                                    <div class="author-info">
+                                        <h4 data-translate="testimonials.testimonial2.author">Ana Martínez</h4>
+                                        <span data-translate="testimonials.testimonial2.position">Propietaria - Marisquería La Perla</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="testimonial-content">
+                                    <div class="quote-icon">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-quote-left"/></svg>
+                                    </div>
+                                    <p data-translate="testimonials.testimonial3.text">"Como distribuidores, necesitamos un proveedor confiable. SR PEZ siempre cumple con los estándares más altos de calidad y sus precios son competitivos."</p>
+                                </div>
+                                <div class="testimonial-author">
+                                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" srcset="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80 1x, https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80 2x" sizes="60px" alt="Luis Hernández" width="60" height="60" loading="lazy" decoding="async">
+                                    <div class="author-info">
+                                        <h4 data-translate="testimonials.testimonial3.author">Luis Hernández</h4>
+                                        <span data-translate="testimonials.testimonial3.position">Gerente de Compras - Cadena de Supermercados</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="testimonial-content">
+                                    <div class="quote-icon">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-quote-left"/></svg>
+                                    </div>
+                                    <p>"Excelente servicio al cliente y productos de primera calidad. SR PEZ se ha convertido en nuestro proveedor principal desde hace 3 años."</p>
+                                </div>
+                                <div class="testimonial-author">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Roberto Sánchez" width="60" height="60" loading="lazy" decoding="async">
+                                    <div class="author-info">
+                                        <h4>Roberto Sánchez</h4>
+                                        <span>Director - Hotel Grand Marina</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="testimonial-content">
+                                    <div class="quote-icon">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-quote-left"/></svg>
+                                    </div>
+                                    <p>"La frescura de los productos y la rapidez en las entregas nos permiten mantener nuestros estándares de calidad. Altamente recomendados."</p>
+                                </div>
+                                <div class="testimonial-author">
+                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="María González" width="60" height="60" loading="lazy" decoding="async">
+                                    <div class="author-info">
+                                        <h4>María González</h4>
+                                        <span>Gerente - Cadena de Restaurantes</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-ultra" id="contacto">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info" data-aos="fade-right">
+                    <h2 data-translate="contact.title">¿Listo para Trabajar con Nosotros?</h2>
+                    <p data-translate="contact.subtitle">Contáctanos hoy mismo y descubre por qué somos la opción preferida de los mejores restaurantes y distribuidores de Medellín.</p>
+                    
+                        <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4 data-translate="contact.phone">Teléfono</h4>
+                                <p>+57 604 123 4567</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4 data-translate="contact.email">Email</h4>
+                                <p>contacto@srpez.com</p>
+                            </div>
+                        </div>
+                        
+                        </div>
+                        <div class="contact-actions">
+                          <div class="social-links">
+                        <a href="https://www.instagram.com/srpez.co/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            <span data-translate="contact.followUs">Síguenos</span>
+                        </a>
+                        <a href="https://www.facebook.com/srpez" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                            <span>Facebook</span>
+                        </a>
+                        <a href="https://wa.me/573001234567?utm_source=landing&utm_medium=whatsapp&utm_campaign=contacto_social" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                          </div>
+                          <div class="share-buttons" style="margin-top:16px">
+                            <span style="display:block; margin-bottom:8px; font-size:14px; color:var(--muted)" data-translate="contact.share">Compartir:</span>
+                            <div class="share-links">
+                              <button class="share-btn" data-platform="facebook" aria-label="Compartir en Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                              </button>
+                              <button class="share-btn" data-platform="twitter" aria-label="Compartir en Twitter">
+                                <i class="fab fa-twitter"></i>
+                              </button>
+                              <button class="share-btn" data-platform="whatsapp" aria-label="Compartir en WhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                              </button>
+                              <button class="share-btn" data-platform="linkedin" aria-label="Compartir en LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                              </button>
+                              <button class="share-btn" data-platform="copy" aria-label="Copiar enlace">
+                                <i class="fas fa-link"></i>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                </div>
+                <div class="contact-form" data-aos="fade-up">
+                    <form id="contact-form-ultra" novalidate>
+                        <!-- Honeypot anti-spam -->
+                        <div style="position:absolute;left:-5000px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+                            <label for="website">No llenar este campo</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" required data-translate="contact.namePlaceholder" placeholder="Nombre completo">
+                            <label for="name" data-translate="contact.namePlaceholder">Nombre Completo</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" required data-translate="contact.emailPlaceholder" placeholder="Correo electrónico">
+                            <label for="email" data-translate="contact.emailPlaceholder">Correo Electrónico</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" name="phone" required data-translate="contact.phonePlaceholder" placeholder="Teléfono">
+                            <label for="phone" data-translate="contact.phonePlaceholder">Teléfono</label>
+                        </div>
+                        <div class="form-group">
+                            <select id="service" name="service" required>
+                                <option value="" data-translate="contact.selectService">Selecciona un servicio</option>
+                                <option value="productos" data-translate="contact.serviceProducts">Información de productos</option>
+                                <option value="precios" data-translate="contact.servicePrices">Cotización de precios</option>
+                                <option value="entregas" data-translate="contact.serviceDelivery">Información de entregas</option>
+                                <option value="otro" data-translate="contact.serviceOther">Otro</option>
+                            </select>
+                            <label for="service" data-translate="contact.typePlaceholder">Tipo de Consulta</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" rows="4" required data-translate="contact.messagePlaceholder" placeholder="Cuéntanos sobre tus requerimientos..."></textarea>
+                            <label for="message">Mensaje</label>
+                        </div>
+                        <div id="form-status" role="status" aria-live="polite" style="min-height:18px;margin:4px 0;color:var(--muted)"></div>
+                        <button type="submit" class="btn-submit" data-analytics="form_enviar">
+                            <span data-translate="contact.button">Enviar Mensaje</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                        <div class="trust-copy" style="margin-top:8px;color:var(--muted);font-size:12px" data-translate="contact.trustCopy">No compartimos tu información. Tiempo de respuesta estimado: 24 horas.</div>
+                    </form>
+                </div>
+                <div class="contact-map" data-aos="fade-left">
+                    <h2 style="margin:0 0 10px" data-translate="contact.ourOffice">Nuestra Sede</h2>
+                    <div class="branch-list">
+                      <div class="branch-card">
+                        <div class="branch-title">Bodegas Pinar del Río - Bodega 16</div>
+                        <div class="branch-address">Carrera 50 # 96 A Sur - 280</div>
+                        <a class="branch-link" href="https://www.google.com/maps/search/?api=1&query=Carrera+50+%23+96+A+Sur+-+280,+Bodegas+Pinar+del+Rio,+Bodega+16" target="_blank" rel="noopener noreferrer"><span data-translate="contact.viewLocation">Ver ubicación</span> <svg class="icon" aria-hidden="true"><use href="#i-location"/></svg></a>
+                        <div class="map-embed">
+                          <iframe src="https://www.google.com/maps?q=Carrera+50+%23+96+A+Sur+-+280,+Bodegas+Pinar+del+Rio,+Bodega+16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                        </div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-ultra">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col brand">
+                    <div class="footer-logo">
+                        <img src="../../assets/images/logosrpez.jpg" alt="SR PEZ" width="44" height="44" loading="lazy" decoding="async">
+                        <div>
+                            <h3>SR PEZ</h3>
+                            <p data-translate="footer.description">Del Mar a tu Mesa</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-col nav">
+                    <h4 data-translate="footer.quickLinks">Mapa del sitio</h4>
+                    <div class="footer-links">
+                        <a href="#inicio" data-translate="nav.inicio">Inicio</a>
+                        <a href="#productos" data-translate="nav.productos">Productos</a>
+                        <a href="#servicios" data-translate="nav.servicios">Servicios</a>
+                        <a href="#contacto" data-translate="nav.contacto">Contacto</a>
+                    </div>
+                </div>
+                <div class="footer-col social">
+                    <h4 data-translate="footer.followUs">Síguenos</h4>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/srpez.co/?utm_source=landing&utm_medium=social&utm_campaign=footer_social" target="_blank" aria-label="Instagram" rel="noopener noreferrer">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.facebook.com/srpez?utm_source=landing&utm_medium=social&utm_campaign=footer_social" target="_blank" aria-label="Facebook" rel="noopener noreferrer">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://wa.me/573001234567" target="_blank" aria-label="WhatsApp" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col credit">
+                    <h4 data-translate="footer.developedBy">Desarrollado por</h4>
+                    <p>Samuel Gutiérrez Bedoya</p>
+                    <a class="dev-contact" href="https://wa.me/573006859960" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp"></i> 300 685 9960
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SR PEZ. <span data-translate="footer.copyright">Todos los derechos reservados.</span> · <a href="#" aria-label="Política de privacidad" data-translate="footer.privacy">Privacidad</a> · <a href="#" aria-label="Términos y condiciones" data-translate="footer.terms">Términos</a></p>
+                <p><span data-translate="footer.developedWith">Desarrollado con</span> <i class="fas fa-heart" aria-hidden="true"></i> por Samuel Gutiérrez Bedoya</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/573001234567?text=Hola,%20me%20gustaría%20obtener%20información%20sobre%20sus%20productos&utm_source=landing&utm_medium=whatsapp&utm_campaign=whatsapp_float" 
+       class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Mobile CTA Bar -->
+    <div class="mobile-cta-bar" role="region" aria-label="Acciones rápidas">
+        <a href="#contacto" class="cta-primary" data-analytics="cta_contacto_mobile" data-translate="cta.contact">Contactar</a>
+        <a href="https://wa.me/573001234567?text=Hola,+quisiera+cotizar&utm_source=landing&utm_medium=whatsapp&utm_campaign=cta_mobile" class="cta-secondary" target="_blank" rel="noopener noreferrer" data-analytics="cta_whatsapp_mobile">WhatsApp</a>
+    </div>
+
+    <!-- Scripts -->
+    <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script defer src="js/translations.js"></script>
+    <script defer src="js/ultra-main.js"></script>
+    
+    <!-- Tawk.to Chat en Vivo -->
+    <!-- IMPORTANTE: Reemplaza YOUR_PROPERTY_ID y YOUR_WIDGET_ID con tus credenciales de Tawk.to -->
+    <!-- Obtén tus credenciales en: https://www.tawk.to/ -->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/YOUR_PROPERTY_ID/YOUR_WIDGET_ID';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+    <!-- JSON-LD Organization & Service -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "SR PEZ",
+      "brand": "SR PEZ",
+      "url": "",
+      "logo": "",
+      "sameAs": [
+        "https://www.instagram.com/srpez.co/",
+        "https://www.facebook.com/srpez"
+      ]
+    }
+    </script>
+    <!-- LocalBusiness -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "SR PEZ",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Carrera 50 # 96 A Sur - 280, Bodega 16",
+        "addressLocality": "La Estrella",
+        "addressRegion": "Antioquia",
+        "addressCountry": "CO"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 6.13291927230043,
+        "longitude": -75.63355330207187
+      },
+      "areaServed": "Valle de Aburrá",
+      "openingHours": "Mo-Su 00:00-24:00"
+    }
+    </script>
+    <!-- Product schema (catálogo destacado) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {"@type":"Product","name":"Salmón rosado Premium","brand":"SR PEZ","category":"Seafood","description":"Filetes frescos noruegos. Empaque al vacío.","offers":{"@type":"Offer","price":"70000","priceCurrency":"COP","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition"}},
+        {"@type":"Product","name":"Langostinos Jumbo","brand":"SR PEZ","category":"Seafood","description":"Pulpa cruda, limpiada. Bandejas de 1kg.","offers":{"@type":"Offer","price":"82000","priceCurrency":"COP","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition"}},
+        {"@type":"Product","name":"Filete Merluza Chilena","brand":"SR PEZ","category":"Seafood","description":"Sin espinas, corte gourmet.","offers":{"@type":"Offer","price":"42000","priceCurrency":"COP","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition"}},
+        {"@type":"Product","name":"Filete de Robalo","brand":"SR PEZ","category":"Seafood","description":"Carne blanca, textura firme. Bandejas de 500g y entera.","offers":{"@type":"Offer","price":"55000","priceCurrency":"COP","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition"}},
+        {"@type":"Product","name":"Ceviche Mixto Gourmet","brand":"SR PEZ","category":"Seafood","description":"Camarón, pescado y pulpo. Empaque 400g.","offers":{"@type":"Offer","price":"38000","priceCurrency":"COP","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition"}},
+        {"@type":"Product","name":"Ahumados Noruegos","brand":"SR PEZ","category":"Seafood","description":"Lonchas de salmón y trucha. Pack 200g y 500g.","offers":{"@type":"Offer","price":"69000","priceCurrency":"COP","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition"}},
+        {"@type":"Product","name":"Mariscos IQF Congelados","brand":"SR PEZ","category":"Seafood","description":"Mejillones, calamar, camarón. Caja 2kg y 5kg.","offers":{"@type":"Offer","price":"60000","priceCurrency":"COP","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition"}},
+        {"@type":"Product","name":"Bandejas Gourmet Sashimi","brand":"SR PEZ","category":"Seafood","description":"Salmón/atún sliced listo para eventos.","offers":{"@type":"Offer","price":"82000","priceCurrency":"COP","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition"}}
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Distribución de pescados y mariscos",
+      "provider": {"@type": "Organization","name": "SR PEZ"},
+      "areaServed": "Valle de Aburrá, Colombia",
+      "serviceType": "B2B"
+    }
+    </script>
+    
+    
+</body>
+</html>

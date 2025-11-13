@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ana Martínez - Testimonial</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            width: 1280px;
+            height: 720px;
+            background: linear-gradient(135deg, #0b1b26 0%, #0f2431 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+        .container {
+            text-align: center;
+            padding: 60px;
+            color: #eaf4ff;
+            max-width: 1000px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+        }
+        .avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            border: 4px solid #39a0ff;
+            box-shadow: 0 8px 32px rgba(57, 160, 255, 0.3);
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(0.8);
+            animation: avatarAppear 1s ease-out 1s forwards;
+        }
+        .name {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #39a0ff;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out 2s forwards;
+        }
+        .position {
+            font-size: 20px;
+            color: #9eb8cc;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out 2.3s forwards;
+        }
+        .quote {
+            font-size: 28px;
+            line-height: 1.8;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeInText 2s ease-out 3s forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes avatarAppear {
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        @keyframes fadeInText {
+            to { opacity: 1; }
+        }
+        .logo-badge {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            background: rgba(57, 160, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #39a0ff;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 4s forwards;
+        }
+        .logo-badge::before {
+            content: "SR";
+            color: #39a0ff;
+            font-weight: bold;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-badge"></div>
+    <div class="container">
+        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Ana Martínez" class="avatar">
+        <div class="name">Ana Martínez</div>
+        <div class="position">Propietaria - Marisquería La Perla</div>
+        <div class="quote">"La variedad y calidad de los mariscos que ofrece SR PEZ nos permite crear platos únicos. Su asesoría ha sido invaluable para nuestro menú."</div>
+    </div>
+</body>
+</html>
+
+
+
+
