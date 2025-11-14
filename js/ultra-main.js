@@ -687,9 +687,24 @@ function loadStaticInstagramFallback() {
                 vid.autoplay = true;
                 vid.muted = true;
                 vid.loop = true;
+                vid.controls = true;
                 if (item.poster) vid.poster = item.poster;
                 vid.style.cssText = 'background:#000;';
-                vid.addEventListener('error', function(){ slide.style.display = 'none'; });
+                vid.addEventListener('error', function () {
+                    // Fallback: si el video no carga (por ejemplo en GitHub Pages),
+                    // mostrar la imagen de póster en su lugar en vez de ocultar el slide.
+                    if (item.poster) {
+                        const imgFallback = document.createElement('img');
+                        imgFallback.src = item.poster;
+                        imgFallback.alt = item.name || 'Instagram';
+                        imgFallback.loading = 'lazy';
+                        imgFallback.decoding = 'async';
+                        box.innerHTML = '';
+                        box.appendChild(imgFallback);
+                    } else {
+                        slide.style.display = 'none';
+                    }
+                });
                 vid.addEventListener('mouseenter', function(){
                   if (Array.isArray(window.instagramSwipers)) { window.instagramSwipers.forEach(sw => { try { sw.autoplay.stop(); } catch(e) {} }); }
                 });
@@ -725,7 +740,7 @@ function loadStaticInstagramFallback() {
                 const img = lb.querySelector('.ig-lightbox__image');
                 const vid = lb.querySelector('.ig-lightbox__video');
                 const caption = lb.querySelector('.ig-lightbox__caption');
-                if (item.type === 'video') {
+            if (item.type === 'video') {
                     if (vid && img) {
                         vid.src = item.url;
                         if (item.poster) vid.poster = item.poster;
@@ -769,7 +784,7 @@ function loadStaticInstagramFallback() {
         try {
             const res = await fetch('api/instagram-images.php', { cache: 'no-store' });
             const items = await res.json();
-            const photosWrapper = document.getElementById('instagram-photos-wrapper');
+        const photosWrapper = document.getElementById('instagram-photos-wrapper');
             const videosWrapper = document.getElementById('instagram-videos-wrapper');
             if (!Array.isArray(items) || (!photosWrapper && !videosWrapper)) return;
             window._loadedIgUrls = window._loadedIgUrls || new Set();
