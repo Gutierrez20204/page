@@ -557,7 +557,81 @@ window.addInstagramPostByName = function(baseName, altText) {
 	tryNext();
 };
 
-// Cargar imágenes de Instagram desde assets/imagenes/instagram/
+// Fallback estático para Instagram (compatible con GitHub Pages o entornos sin PHP)
+function loadStaticInstagramFallback() {
+    try {
+        const photosWrapper = document.getElementById('instagram-photos-wrapper');
+        const videosWrapper = document.getElementById('instagram-videos-wrapper');
+        const skeleton = document.getElementById('ig-skeleton');
+
+        if (skeleton) skeleton.style.display = 'none';
+        if (!photosWrapper && !videosWrapper) return;
+
+        // Lista estática de medios locales
+        const staticItems = [
+            {
+                type: 'video',
+                name: 'Video titulo',
+                url: 'assets/videos/video-titulo.mp4',
+                poster: 'assets/images/instagram/mesa.jpg'
+            },
+            { type: 'image', name: 'Mesa', url: 'assets/images/instagram/mesa.jpg' },
+            { type: 'image', name: 'Foto 1', url: 'assets/images/instagram/foto1.jpg' },
+            { type: 'image', name: 'Foto 2', url: 'assets/images/instagram/foto2.jpg' },
+            { type: 'image', name: 'Foto 3', url: 'assets/images/instagram/foto3.jpg' },
+            { type: 'image', name: 'Foto 4', url: 'assets/images/instagram/foto4.jpg' },
+            { type: 'image', name: 'Foto 5', url: 'assets/images/instagram/foto5.jpg' }
+        ];
+
+        window._loadedIgUrls = window._loadedIgUrls || new Set();
+
+        staticItems.forEach(item => {
+            if (!item || !item.url || window._loadedIgUrls.has(item.url)) return;
+
+            const slide = document.createElement('div');
+            slide.className = 'swiper-slide';
+
+            if (item.type === 'video' && videosWrapper) {
+                const box = document.createElement('div');
+                box.className = 'insta-aspect v9x16';
+                const vid = document.createElement('video');
+                vid.src = item.url;
+                vid.playsInline = true;
+                vid.autoplay = true;
+                vid.muted = true;
+                vid.loop = true;
+                if (item.poster) vid.poster = item.poster;
+                vid.style.cssText = 'background:#000;';
+                vid.addEventListener('error', function () { slide.style.display = 'none'; });
+                box.appendChild(vid);
+                slide.appendChild(box);
+                videosWrapper.appendChild(slide);
+            } else if (photosWrapper) {
+                const box = document.createElement('div');
+                box.className = 'insta-aspect square';
+                const imgElement = document.createElement('img');
+                imgElement.src = item.url;
+                imgElement.alt = item.name || 'Instagram';
+                imgElement.loading = 'lazy';
+                imgElement.decoding = 'async';
+                imgElement.addEventListener('error', function () { slide.style.display = 'none'; });
+                box.appendChild(imgElement);
+                slide.appendChild(box);
+                photosWrapper.appendChild(slide);
+            }
+
+            window._loadedIgUrls.add(item.url);
+        });
+
+        if (Array.isArray(window.instagramSwipers)) {
+            window.instagramSwipers.forEach(sw => { try { sw.update(); } catch (e) { } });
+        }
+    } catch (e) {
+        console.warn('No se pudo cargar el fallback estático de Instagram:', e);
+    }
+}
+
+// Cargar imágenes de Instagram desde API (con fallback estático)
 (async function loadInstagramImages() {
     try {
         const res = await fetch('api/instagram-images.php', { cache: 'no-store' });
@@ -565,7 +639,10 @@ window.addInstagramPostByName = function(baseName, altText) {
         const photosWrapper = document.getElementById('instagram-photos-wrapper');
         const videosWrapper = document.getElementById('instagram-videos-wrapper');
         const skeleton = document.getElementById('ig-skeleton');
-        if (!Array.isArray(items) || (!photosWrapper && !videosWrapper)) return;
+        if (!Array.isArray(items) || (!photosWrapper && !videosWrapper)) {
+            // Si la respuesta no es válida, usar fallback estático
+            return loadStaticInstagramFallback();
+        }
 
         window._loadedIgUrls = window._loadedIgUrls || new Set();
 
@@ -573,6 +650,29 @@ window.addInstagramPostByName = function(baseName, altText) {
         const videos = items.filter(i => i.type === 'video').slice(0, 4);
         const photos = items.filter(i => i.type !== 'video').slice(0, 10);
         const limitedItems = [...videos, ...photos];
+
+        const createOverlay = (name) => {
+            if (!name) return null;
+            const overlay = document.createElement('div');
+            overlay.className = 'insta-overlay';
+            const icon = document.createElement('div');
+            icon.className = 'insta-overlay-icon';
+            icon.innerHTML = '<i class="fab fa-instagram"></i>';
+            const content = document.createElement('div');
+            content.className = 'insta-overlay-content';
+            const title = document.createElement('div');
+            title.className = 'insta-overlay-title';
+            // Formatear el nombre: convertir guiones y guiones bajos a espacios, capitalizar
+            const formattedName = name
+                .replace(/[-_]/g, ' ')
+                .replace(/\b\w/g, l => l.toUpperCase())
+                .trim();
+            title.textContent = formattedName;
+            content.appendChild(title);
+            overlay.appendChild(icon);
+            overlay.appendChild(content);
+            return overlay;
+        };
 
         const appendSlide = (item) => {
             if (!item || !item.url || window._loadedIgUrls.has(item.url)) return;
@@ -596,6 +696,8 @@ window.addInstagramPostByName = function(baseName, altText) {
                 vid.addEventListener('mouseleave', function(){
                   if (Array.isArray(window.instagramSwipers)) { window.instagramSwipers.forEach(sw => { try { sw.autoplay.start(); } catch(e) {} }); }
                 });
+                const overlay = createOverlay(item.name);
+                if (overlay) box.appendChild(overlay);
                 box.appendChild(vid);
                 slide.appendChild(box);
                 videosWrapper.appendChild(slide);
@@ -609,22 +711,54 @@ window.addInstagramPostByName = function(baseName, altText) {
                 imgElement.decoding = 'async';
                 imgElement.style.cssText = '';
                 imgElement.addEventListener('error', function() { slide.style.display = 'none'; });
+                const overlay = createOverlay(item.name);
+                if (overlay) box.appendChild(overlay);
                 box.appendChild(imgElement);
                 slide.appendChild(box);
                 photosWrapper.appendChild(slide);
             }
             slide.setAttribute('data-name', item.name || '');
+            // Agregar evento click para abrir lightbox
+            slide.addEventListener('click', function() {
+                const lb = document.getElementById('igLightbox');
+                if (!lb) return;
+                const img = lb.querySelector('.ig-lightbox__image');
+                const vid = lb.querySelector('.ig-lightbox__video');
+                const caption = lb.querySelector('.ig-lightbox__caption');
+                if (item.type === 'video') {
+                    if (vid && img) {
+                        vid.src = item.url;
+                        if (item.poster) vid.poster = item.poster;
+                        vid.style.display = 'block';
+                        img.style.display = 'none';
+                        caption.textContent = item.name ? item.name.replace(/[-_]/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) : '';
+                    }
+                } else {
+                    if (img && vid) {
+                        img.src = item.url;
+                        img.style.display = 'block';
+                        vid.style.display = 'none';
+                        caption.textContent = item.name ? item.name.replace(/[-_]/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) : '';
+                    }
+                }
+                lb.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            });
             window._loadedIgUrls.add(item.url);
         };
 
         limitedItems.forEach(appendSlide);
 
         if (skeleton) skeleton.style.display = 'none';
-        if (Array.isArray(window.instagramSwipers)) { window.instagramSwipers.forEach(sw => { try { sw.update(); } catch(e) {} }); }
+        if (Array.isArray(window.instagramSwipers)) {
+            window.instagramSwipers.forEach(sw => { try { sw.update(); } catch (e) { } });
+        }
     } catch (e) {
         console.warn('No se pudieron cargar las imágenes de Instagram:', e);
         const skeleton = document.getElementById('ig-skeleton');
         if (skeleton) skeleton.style.display = 'none';
+        // En entornos sin PHP (por ejemplo, GitHub Pages) usar fallback estático
+        loadStaticInstagramFallback();
     }
 })();
 

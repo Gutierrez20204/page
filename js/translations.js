@@ -374,13 +374,28 @@ const translations = {
         // Footer
         footer: {
             description: 'Del Mar a tu Mesa',
+            descriptionText: 'Distribuidora líder de pescados frescos y mariscos premium en Medellín. Más de 15 años garantizando calidad y frescura en cada entrega.',
             quickLinks: 'Mapa del sitio',
             followUs: 'Síguenos',
             developedBy: 'Desarrollado por',
             copyright: 'Todos los derechos reservados.',
             privacy: 'Privacidad',
             terms: 'Términos',
-            developedWith: 'Desarrollado con'
+            developedWith: 'Desarrollado con',
+            by: 'por',
+            addressTitle: 'Dirección General',
+            coverage: 'SR PEZ brinda atención y entregas en el Valle de Aburrá y zonas aledañas.',
+            viewMap: 'Ver en Google Maps',
+            scheduleTitle: 'Horario de Atención',
+            weekdays: 'Lunes a Viernes:',
+            saturday: 'Sábados:',
+            delivery24: 'Entregas 24/7:',
+            delivery24Desc: 'Disponible para pedidos programados',
+            contactTitle: 'Líneas de Atención',
+            phoneLabel: 'Teléfono:',
+            whatsappLabel: 'WhatsApp:',
+            emailLabel: 'Email:',
+            certificationsTitle: 'Certificaciones y Calidad'
         },
         
         // Mensajes
@@ -740,13 +755,28 @@ const translations = {
         // Footer
         footer: {
             description: 'From Sea to Your Table',
+            descriptionText: 'Leading distributor of fresh fish and premium seafood in Medellín. Over 15 years guaranteeing quality and freshness in every delivery.',
             quickLinks: 'Site Map',
             followUs: 'Follow Us',
             developedBy: 'Developed by',
             copyright: 'All rights reserved.',
             privacy: 'Privacy',
             terms: 'Terms',
-            developedWith: 'Developed with'
+            developedWith: 'Developed with',
+            by: 'by',
+            addressTitle: 'General Address',
+            coverage: 'SR PEZ provides service and deliveries in the Aburrá Valley and surrounding areas.',
+            viewMap: 'View on Google Maps',
+            scheduleTitle: 'Business Hours',
+            weekdays: 'Monday to Friday:',
+            saturday: 'Saturdays:',
+            delivery24: '24/7 Deliveries:',
+            delivery24Desc: 'Available for scheduled orders',
+            contactTitle: 'Contact Lines',
+            phoneLabel: 'Phone:',
+            whatsappLabel: 'WhatsApp:',
+            emailLabel: 'Email:',
+            certificationsTitle: 'Certifications and Quality'
         },
         
         // Messages

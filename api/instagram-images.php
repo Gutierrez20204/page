@@ -6,7 +6,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 
 $dir = __DIR__ . '/../assets/images/instagram';
-$publicBase = 'assets/images/instagram/'; // relativo a index_ultra.html
+$publicBase = 'assets/images/instagram/'; // relativo a index.html
 $allowedImages = ['jpg','jpeg','png','webp','avif'];
 $allowedVideos = ['mp4','webm'];
 
