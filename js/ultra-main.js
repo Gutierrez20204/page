@@ -426,6 +426,194 @@
   });
 })();
 
+// Modal para Blog y Recetas
+(function initBlogModal() {
+  const modal = document.getElementById('blogModal');
+  if (!modal) return;
+
+  const body = modal.querySelector('.blog-modal__body');
+  const closeBtn = modal.querySelector('.blog-modal__close');
+  const backdrop = modal.querySelector('.blog-modal__backdrop');
+  let lastFocusedElement = null;
+
+  const openModal = (contentEl) => {
+    if (!body || !contentEl) return;
+    lastFocusedElement = document.activeElement;
+
+    // Limpiar contenido previo
+    body.innerHTML = '';
+
+    const titleAttr = contentEl.getAttribute('data-title') || '';
+    const category = contentEl.getAttribute('data-category') || '';
+    const time = contentEl.getAttribute('data-time') || '';
+    const servings = contentEl.getAttribute('data-servings') || '';
+    const level = contentEl.getAttribute('data-level') || '';
+
+    // Header del modal
+    const header = document.createElement('div');
+    header.className = 'blog-modal__header';
+    const titleEl = document.createElement('h3');
+    titleEl.className = 'blog-modal__title';
+    titleEl.textContent = titleAttr;
+    header.appendChild(titleEl);
+    if (category) {
+      const chip = document.createElement('span');
+      chip.className = 'blog-modal__chip';
+      chip.textContent = category;
+      header.appendChild(chip);
+    }
+    body.appendChild(header);
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'blog-modal__content';
+
+    // Imagen de la receta / artículo (opcional)
+    const imageUrl = contentEl.getAttribute('data-image');
+    const title = contentEl.getAttribute('data-title') || '';
+    if (imageUrl) {
+      const media = document.createElement('div');
+      media.className = 'blog-modal__media';
+      const img = document.createElement('img');
+      img.src = imageUrl;
+      img.alt = title || 'Receta SR PEZ';
+      media.appendChild(img);
+      wrapper.appendChild(media);
+    }
+
+    // Texto principal (la receta / artículo)
+    const text = document.createElement('div');
+    text.className = 'blog-modal__text';
+
+    // Clonar contenido y eliminar el primer <h3> para no duplicar el título
+    const clone = contentEl.cloneNode(true);
+    const innerTitle = clone.querySelector('h3');
+    if (innerTitle) {
+      clone.removeChild(innerTitle);
+    }
+    text.innerHTML = clone.innerHTML;
+
+    // Metadatos (tiempo, porciones, nivel)
+    if (time || servings || level) {
+      const meta = document.createElement('div');
+      meta.className = 'blog-modal__meta';
+      if (time) {
+        const item = document.createElement('span');
+        item.className = 'blog-modal__meta-item';
+        item.innerHTML = '<i class="far fa-clock"></i><span>' + time + '</span>';
+        meta.appendChild(item);
+      }
+      if (servings) {
+        const item = document.createElement('span');
+        item.className = 'blog-modal__meta-item';
+        item.innerHTML = '<i class="fas fa-user-friends"></i><span>' + servings + '</span>';
+        meta.appendChild(item);
+      }
+      if (level) {
+        const item = document.createElement('span');
+        item.className = 'blog-modal__meta-item';
+        item.innerHTML = '<i class="fas fa-signal"></i><span>' + level + '</span>';
+        meta.appendChild(item);
+      }
+      text.prepend(meta);
+    }
+    wrapper.appendChild(text);
+
+    // CTA WhatsApp (opcional)
+    const waLink = contentEl.getAttribute('data-whatsapp');
+    const pdfLink = contentEl.getAttribute('data-pdf');
+    if (waLink || pdfLink) {
+      const cta = document.createElement('div');
+      cta.className = 'blog-modal__cta';
+
+      if (waLink) {
+        const btn = document.createElement('a');
+        btn.href = waLink;
+        btn.target = '_blank';
+        btn.rel = 'noopener noreferrer';
+        btn.className = 'btn-primary blog-modal__whatsapp';
+        btn.innerHTML = '<i class="fab fa-whatsapp"></i><span>Enviar receta por WhatsApp</span>';
+        cta.appendChild(btn);
+      }
+
+      if (pdfLink) {
+        const pdfBtn = document.createElement('a');
+        pdfBtn.href = pdfLink;
+        pdfBtn.target = '_blank';
+        pdfBtn.rel = 'noopener noreferrer';
+        pdfBtn.download = '';
+        pdfBtn.className = 'btn-secondary blog-modal__pdf';
+        pdfBtn.innerHTML = '<i class="fas fa-file-download"></i><span>Descargar ficha técnica (PDF)</span>';
+        cta.appendChild(pdfBtn);
+      }
+
+      wrapper.appendChild(cta);
+    }
+
+    body.appendChild(wrapper);
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    // Foco inicial
+    if (closeBtn) {
+      try { closeBtn.focus(); } catch (_) {}
+    }
+
+    // Trampa de foco dentro del modal
+    const focusable = modal.querySelectorAll(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const trap = (e) => {
+      if (e.key !== 'Tab') return;
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first?.focus();
+      }
+    };
+    modal.addEventListener('keydown', trap);
+    modal._removeTrap = () => modal.removeEventListener('keydown', trap);
+  };
+
+  const closeModal = () => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (body) body.innerHTML = '';
+    if (modal._removeTrap) {
+      try { modal._removeTrap(); } catch (_) {}
+    }
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+      try { lastFocusedElement.focus(); } catch (_) {}
+    }
+  };
+
+  closeBtn?.addEventListener('click', closeModal);
+  backdrop?.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeModal();
+    }
+  });
+
+  // Delegación para links "Leer más" en Blog y Recetas
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('.blog-link[data-blog-modal]');
+    if (!link) return;
+    e.preventDefault();
+    const card = link.closest('.blog-card');
+    if (!card) return;
+    const content = card.querySelector('.blog-modal-content');
+    if (!content) return;
+    openModal(content);
+  });
+})();
+
 // Intentar asignar automáticamente imágenes de respaldo existentes por slide
 (function autoAssignInstagramFallbacks(){
 	var basePath = '/dashboard_empresa/views/landing/img/';

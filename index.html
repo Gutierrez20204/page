@@ -14,6 +14,10 @@
     </script>
     <title>SR PEZ - DEL MAR A TU MESA | Distribuidora Premium de Pescados y Mariscos</title>
     <meta name="description" content="SR PEZ - La distribuidora líder de pescados frescos y mariscos premium en Medellín. Más de 15 años de experiencia. Entregas 24/7. Calidad garantizada.">
+    <!-- Favicon personalizado -->
+    <link rel="icon" type="image/png" href="assets/images/logosrpez.jpg">
+    <link rel="apple-touch-icon" href="assets/images/logosrpez.jpg">
+    <meta name="theme-color" content="#0b1b26">
     
     <!-- Critical CSS (above-the-fold) -->
     <style>
@@ -281,16 +285,16 @@
                     <img class="logo-img" src="assets/images/logosrpez.jpg" alt="SR PEZ" loading="lazy" decoding="async">
                 </div>
                 <div class="logo-placeholder" aria-label="Logo cliente" data-logo="cliente-3">
-                    <img class="logo-img" src="https://logo.clearbit.com/exito.com" alt="Éxito" loading="lazy" decoding="async">
+                    <img class="logo-img" src="https://logo.clearbit.com/exito.com" alt="Éxito" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/logo-exito.png'">
                 </div>
                 <div class="logo-placeholder" aria-label="Logo cliente" data-logo="cliente-4">
-                    <img class="logo-img" src="https://logo.clearbit.com/carulla.com" alt="Carulla" loading="lazy" decoding="async">
+                    <img class="logo-img" src="https://logo.clearbit.com/carulla.com" alt="Carulla" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/logo-carulla.png'">
                 </div>
                 <div class="logo-placeholder" aria-label="Logo cliente" data-logo="cliente-5">
-                    <img class="logo-img" src="https://logo.clearbit.com/tiendasjumbo.co" alt="Jumbo" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://logo.clearbit.com/cencosud.com'">
+                    <img class="logo-img" src="https://logo.clearbit.com/tiendasjumbo.co" alt="Jumbo" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/logo-jumbo.png'">
                 </div>
                 <div class="logo-placeholder" aria-label="Logo cliente" data-logo="cliente-6">
-                    <img class="logo-img" src="https://logo.clearbit.com/makro.com.co" alt="Makro" loading="lazy" decoding="async">
+                    <img class="logo-img" src="https://logo.clearbit.com/makro.com.co" alt="Makro" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/logo-makro.png'">
                 </div>
             </div>
         </div>
@@ -678,7 +682,35 @@
           <span class="blog-category" data-translate="blog.recipe">Receta</span>
           <h3 data-translate="blog.cevicheTitle">Ceviche de Salmón Premium</h3>
           <p data-translate="blog.cevicheDesc">Receta paso a paso para preparar un ceviche exquisito con nuestro salmón fresco. Perfecto para eventos y restaurantes.</p>
-          <a href="#blog" class="blog-link"><span data-translate="blog.readMore">Leer más</span> <i class="fas fa-arrow-right"></i></a>
+          <a href="#blog" class="blog-link" data-blog-modal="ceviche"><span data-translate="blog.readMore">Leer más</span> <i class="fas fa-arrow-right"></i></a>
+          <div class="blog-modal-content"
+               data-blog-id="ceviche"
+               data-title="Ceviche de Salmón Premium"
+               data-category="Receta"
+               data-time="15 min"
+               data-servings="4 porciones"
+               data-pdf="recetas/ceviche-salmon-premium.pdf"
+               data-image="assets/images/instagram/mesa.jpg"
+               data-whatsapp="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20la%20receta%20Ceviche%20de%20Salm%C3%B3n%20Premium%20de%20SR%20PEZ."
+               hidden>
+            <h3>Ceviche de Salmón Premium</h3>
+            <p>Un ceviche fresco y elegante ideal para cartas gourmet, eventos corporativos o menú ejecutivo.</p>
+            <h4>Ingredientes</h4>
+            <ul>
+              <li>500 g de salmón fresco SR PEZ en cubos</li>
+              <li>1 cebolla morada en pluma fina</li>
+              <li>Jugo de 8–10 limones</li>
+              <li>Ají o chile al gusto, finamente picado</li>
+              <li>Cilantro fresco, sal marina y pimienta</li>
+              <li>Opcional: leche de tigre, maíz tierno, chips de plátano</li>
+            </ul>
+            <h4>Preparación</h4>
+            <ol>
+              <li>Marinar el salmón 8–10 minutos en el jugo de limón bien frío.</li>
+              <li>Añadir cebolla, ají, cilantro y rectificar sal y pimienta.</li>
+              <li>Servir inmediatamente sobre bowls fríos, terminando con aceite de oliva y acompañantes.</li>
+            </ol>
+          </div>
         </div>
       </article>
       <article class="blog-card" data-aos="fade-up" data-aos-delay="100">
@@ -689,7 +721,25 @@
           <span class="blog-category" data-translate="blog.tips">Tips</span>
           <h3 data-translate="blog.conservationTitle">Conservación de Mariscos</h3>
           <p data-translate="blog.conservationDesc">Guía completa para mantener la frescura y calidad de los mariscos. Tips profesionales para restaurantes.</p>
-          <a href="#blog" class="blog-link"><span data-translate="blog.readMore">Leer más</span> <i class="fas fa-arrow-right"></i></a>
+          <a href="#blog" class="blog-link" data-blog-modal="conservacion"><span data-translate="blog.readMore">Leer más</span> <i class="fas fa-arrow-right"></i></a>
+          <div class="blog-modal-content"
+               data-blog-id="conservacion"
+               data-title="Conservación de Mariscos"
+               data-category="Tips"
+               data-time="Lectura: 3 min"
+               data-image="assets/images/instagram/foto2.jpg"
+               data-whatsapp="https://wa.me/573001234567?text=Hola%2C%20quiero%20conocer%20m%C3%A1s%20sobre%20las%20buenas%20pr%C3%A1cticas%20de%20conservaci%C3%B3n%20de%20mariscos%20SR%20PEZ."
+               hidden>
+            <h3>Conservación de Mariscos</h3>
+            <p>Buenas prácticas para mantener la cadena de frío y la textura ideal de pescados y mariscos SR PEZ.</p>
+            <h4>Claves principales</h4>
+            <ul>
+              <li>Mantener productos entre 0 °C y 4 °C en refrigeración.</li>
+              <li>Evitar cambios bruscos de temperatura y recongelado.</li>
+              <li>Almacenar en recipientes limpios, rotulados y con fecha.</li>
+              <li>Utilizar primero el producto con fecha de ingreso más antigua (PEPS).</li>
+            </ul>
+          </div>
         </div>
       </article>
       <article class="blog-card" data-aos="fade-up" data-aos-delay="200">
@@ -700,7 +750,33 @@
           <span class="blog-category" data-translate="blog.recipe">Receta</span>
           <h3 data-translate="blog.langostinosTitle">Langostinos a la Plancha</h3>
           <p data-translate="blog.langostinosDesc">Receta gourmet para preparar langostinos jumbo a la plancha. Técnicas profesionales de cocción.</p>
-          <a href="#blog" class="blog-link"><span data-translate="blog.readMore">Leer más</span> <i class="fas fa-arrow-right"></i></a>
+          <a href="#blog" class="blog-link" data-blog-modal="langostinos"><span data-translate="blog.readMore">Leer más</span> <i class="fas fa-arrow-right"></i></a>
+          <div class="blog-modal-content"
+               data-blog-id="langostinos"
+               data-title="Langostinos Jumbo a la Plancha"
+               data-category="Receta"
+               data-time="10–12 min"
+               data-servings="4 porciones"
+               data-pdf="recetas/langostinos-jumbo-plancha.pdf"
+               data-image="assets/images/instagram/foto3.jpg"
+               data-whatsapp="https://wa.me/573001234567?text=Hola%2C%20env%C3%ADame%20m%C3%A1s%20informaci%C3%B3n%20sobre%20la%20receta%20Langostinos%20Jumbo%20a%20la%20Plancha%20de%20SR%20PEZ."
+               hidden>
+            <h3>Langostinos Jumbo a la Plancha</h3>
+            <p>Una receta rápida para resaltar el sabor y la textura de nuestros langostinos jumbo.</p>
+            <h4>Ingredientes</h4>
+            <ul>
+              <li>1 kg de langostinos jumbo SR PEZ, pelados y desvenados</li>
+              <li>2–3 cucharadas de mantequilla clarificada o aceite de oliva</li>
+              <li>Ajo finamente picado, sal marina y pimienta</li>
+              <li>Jugo de limón y perejil fresco</li>
+            </ul>
+            <h4>Preparación</h4>
+            <ol>
+              <li>Secar muy bien los langostinos y sazonar.</li>
+              <li>Dorar a fuego alto 1–2 minutos por lado hasta que tomen color.</li>
+              <li>Terminar con limón y perejil; servir inmediatamente.</li>
+            </ol>
+          </div>
         </div>
       </article>
       <article class="blog-card" data-aos="fade-up" data-aos-delay="300">
@@ -711,12 +787,39 @@
           <span class="blog-category" data-translate="blog.news">Noticias</span>
           <h3 data-translate="blog.trendsTitle">Tendencias del Sector Pesquero 2025</h3>
           <p data-translate="blog.trendsDesc">Análisis de las tendencias del mercado pesquero y cómo impactan en la industria restaurantera.</p>
-          <a href="#blog" class="blog-link"><span data-translate="blog.readMore">Leer más</span> <i class="fas fa-arrow-right"></i></a>
+          <a href="#blog" class="blog-link" data-blog-modal="tendencias"><span data-translate="blog.readMore">Leer más</span> <i class="fas fa-arrow-right"></i></a>
+          <div class="blog-modal-content"
+               data-blog-id="tendencias"
+               data-title="Tendencias del Sector Pesquero 2025"
+               data-category="Noticias"
+               data-time="Lectura: 4 min"
+               data-image="assets/images/instagram/foto4.jpg"
+               data-whatsapp="https://wa.me/573001234567?text=Hola%2C%20me%20gustar%C3%ADa%20hablar%20sobre%20las%20tendencias%20del%20sector%20pesquero%202025%20y%20c%C3%B3mo%20trabajar%20con%20SR%20PEZ."
+               hidden>
+            <h3>Tendencias del Sector Pesquero 2025</h3>
+            <p>Una mirada rápida a los cambios más importantes del mercado pesquero para este año y cómo impactan a tu operación.</p>
+            <ul>
+              <li>Crecimiento de la demanda de productos con certificaciones sostenibles (MSC, ASC).</li>
+              <li>Mayor preferencia por productos listos para cocinar (IQF, porcionado, etiquetado).</li>
+              <li>Digitalización de pedidos y trazabilidad en tiempo real.</li>
+            </ul>
+          </div>
         </div>
       </article>
     </div>
   </div>
 </section>
+
+<!-- Modal para Blog y Recetas -->
+<div id="blogModal" class="blog-modal" aria-hidden="true">
+  <div class="blog-modal__backdrop"></div>
+  <div class="blog-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="blogModalTitle">
+    <button class="blog-modal__close" type="button" aria-label="Cerrar">&times;</button>
+    <div class="blog-modal__body">
+      <!-- Contenido dinámico de la receta / artículo -->
+    </div>
+  </div>
+</div>
 
 <!-- Sostenibilidad -->
 <section class="sustainability-ultra" id="sostenibilidad">
@@ -978,7 +1081,7 @@
                                 <i class="fas fa-phone"></i>
                                 <div>
                                     <h4 data-translate="contact.phone">Teléfono</h4>
-                                    <a href="tel:+576041234567" class="contact-link-item">+57 604 123 4567</a>
+                                    <a href="tel:+576041234567" class="contact-link-item contact-phone">+57 604 123 4567</a>
                                 </div>
                             </div>
                             <div class="contact-item">
