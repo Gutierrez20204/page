@@ -567,15 +567,35 @@ function loadStaticInstagramFallback() {
         if (skeleton) skeleton.style.display = 'none';
         if (!photosWrapper && !videosWrapper) return;
 
-        // Lista estática de medios locales
+        // Lista estática de medios locales (para GitHub Pages u otros entornos sin PHP)
+        // Videos locales
         const staticItems = [
+            {
+                type: 'video',
+                name: 'Presentacion',
+                url: 'assets/videos/presentacion.mp4',
+                poster: 'assets/images/instagram/foto1.jpg'
+            },
+            {
+                type: 'video',
+                name: 'SR Pez Reel',
+                url: 'assets/videos/sr-pez-reel.mp4',
+                poster: 'assets/images/instagram/foto2.jpg'
+            },
             {
                 type: 'video',
                 name: 'Video titulo',
                 url: 'assets/videos/video-titulo.mp4',
                 poster: 'assets/images/instagram/mesa.jpg'
             },
-            { type: 'image', name: 'Mesa', url: 'assets/images/instagram/mesa.jpg' },
+            {
+                type: 'video',
+                name: 'Video titulo alt',
+                url: 'assets/videos/video titulo.mp4',
+                poster: 'assets/images/instagram/foto3.jpg'
+            },
+            // Fotos locales
+            { type: 'image', name: 'Mesa',   url: 'assets/images/instagram/mesa.jpg' },
             { type: 'image', name: 'Foto 1', url: 'assets/images/instagram/foto1.jpg' },
             { type: 'image', name: 'Foto 2', url: 'assets/images/instagram/foto2.jpg' },
             { type: 'image', name: 'Foto 3', url: 'assets/images/instagram/foto3.jpg' },
